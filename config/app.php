@@ -53,6 +53,51 @@ if (!function_exists('url')) {
     }
 }
 
+if (!function_exists('redirect')) {
+    function redirect(string $path): void
+    {
+        $target = (str_starts_with($path, 'http://') || str_starts_with($path, 'https://'))
+            ? $path
+            : url($path);
+        header('Location: ' . $target);
+        exit;
+    }
+}
+
+if (!function_exists('flash')) {
+    function flash(string $key, ?string $message = null)
+    {
+        if ($message !== null) {
+            $_SESSION['_flash'][$key] = $message;
+            return null;
+        }
+        $value = $_SESSION['_flash'][$key] ?? null;
+        unset($_SESSION['_flash'][$key]);
+        return $value;
+    }
+}
+
+if (!function_exists('old')) {
+    function old(string $key, string $default = ''): string
+    {
+        return e($_POST[$key] ?? $default);
+    }
+}
+
+if (!function_exists('is_logged_in')) {
+    function is_logged_in(): bool
+    {
+        return !empty($_SESSION['user']) || !empty($_SESSION['user_id']);
+    }
+}
+
+if (!function_exists('current_user')) {
+    function current_user(): ?array
+    {
+        return $_SESSION['user'] ?? null;
+    }
+}
+
 if (!function_exists('csrf_token')) {
     function csrf_token(): string
     {
@@ -97,7 +142,11 @@ if (!function_exists('layout_header')) {
                     <a href="<?= url('') ?>">Beranda</a>
                     <a href="<?= url('#sekolah') ?>">Sekolah</a>
                     <a href="<?= url('#alur') ?>">Alur</a>
-                    <a class="navbtn" href="<?= url('login.php') ?>">Masuk</a>
+                    <?php if (is_logged_in()): ?>
+                        <a class="navbtn" href="<?= url('logout.php') ?>">Keluar</a>
+                    <?php else: ?>
+                        <a class="navbtn" href="<?= url('login.php') ?>">Masuk</a>
+                    <?php endif; ?>
                 </nav>
             </header>
             <main class="container">
