@@ -123,7 +123,10 @@ if (!function_exists('has_role')) {
             return false;
         }
         $allowed = is_array($roles) ? $roles : [$roles];
-        return in_array($userRole, $allowed, true);
+        if (in_array($userRole, $allowed, true)) {
+            return true;
+        }
+        return false;
     }
 }
 
@@ -132,7 +135,9 @@ if (!function_exists('require_role')) {
     {
         require_login();
         if (!has_role($roles)) {
-            redirect('login.php');
+            $user = current_user();
+            $role = $user['role'] ?? ($_SESSION['role'] ?? 'tidak ada');
+            die("Akses ditolak. Role akun kamu saat ini: <b>" . e($role) . "</b>. Role yang diminta halaman ini: <b>" . e(is_array($roles) ? implode(', ', $roles) : $roles) . "</b>.");
         }
     }
 }
