@@ -1,4 +1,5 @@
 <?php
+require_once dirname(__DIR__) . '/config/database.php';
 require_once dirname(__DIR__) . '/config/app.php';
 $schools = db()->query("SELECT * FROM schools WHERE status='active' ORDER BY name")->fetchAll();
 layout_header('Beranda');
