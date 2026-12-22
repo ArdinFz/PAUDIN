@@ -8,6 +8,8 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
+require_once __DIR__ . '/database.php';
+
 define('APP_ENV', 'development');
 
 if (APP_ENV === 'development') {
