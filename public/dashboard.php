@@ -1,0 +1,1 @@
+<?php require_once dirname(__DIR__).'/config/app.php';$u=require_role('admin','parent');redirect($u['role']==='admin'?'admin-dashboard.php':'parent-dashboard.php');

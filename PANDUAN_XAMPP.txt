@@ -1,0 +1,25 @@
+========================================================================
+PANDUAN MENJALANKAN PPDB PAUDIN / TK PERTIWI DI XAMPP
+========================================================================
+
+Sistem ini sudah dilengkapi fitur Auto-Create Database & Auto-Seed!
+
+------------------------------------------------------------------------
+LANGKAH CEPAT:
+------------------------------------------------------------------------
+1. Buka XAMPP Control Panel:
+   - Klik tombol "Start" pada Apache & MySQL (hingga hijau).
+
+2. Ekstrak File ZIP:
+   - Ekstrak seluruh isi ZIP ini ke: C:\xampp\htdocs\paudin\
+
+3. Buka di Browser:
+   - Klik dua kali file: 1-KLIK-BUKA-WEBSITE.bat
+     ATAU buka: http://localhost/paudin/
+
+------------------------------------------------------------------------
+AKUN LOGIN:
+------------------------------------------------------------------------
+- Admin: admin@paudin.sch.id / admin@pertiwi.sch.id (Sandi: admin123)
+- Wali Murid: budi@gmail.com (Sandi: password123)
+========================================================================

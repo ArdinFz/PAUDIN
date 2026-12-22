@@ -1,0 +1,1818 @@
+/* =====================================================
+   PAUDIN - REDESIGN WEBSITE PENDAFTARAN TK
+   Tema: Biru, Ceria, Modern, Ramah Anak
+   Fokus: Halaman Beranda
+   ===================================================== */
+
+/* ================= ROOT ================= */
+
+:root {
+    --blue: #2878e5;
+    --blue-dark: #1557b5;
+    --blue-light: #eaf4ff;
+    --sky: #dff3ff;
+    --yellow: #ffd45c;
+    --orange: #ff9b72;
+    --green: #73d6b1;
+    --pink: #ffb7c5;
+    --ink: #263b59;
+    --muted: #718198;
+    --white: #ffffff;
+    --background: #f5f9ff;
+
+    --radius: 22px;
+    --shadow: 0 12px 35px rgba(40, 90, 150, .09);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+    color: var(--ink);
+    background: var(--background);
+}
+
+body > main,
+body > .container {
+    width: 100%;
+    flex: 1 0 auto;
+}
+
+/* =====================================================
+   NAVBAR
+   ===================================================== */
+
+.navbar.sticky-top {
+    background: rgba(255, 255, 255, .97) !important;
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid #e8eff8;
+    box-shadow: 0 4px 18px rgba(34, 75, 125, .04);
+}
+
+.navbar .navbar-brand {
+    font-weight: 800;
+    color: var(--blue-dark);
+}
+
+.navbar .nav-link {
+    color: #52647d;
+    font-size: .91rem;
+    font-weight: 600;
+    padding: .65rem .85rem !important;
+    border-radius: 30px;
+    transition: .25s ease;
+}
+
+.navbar .nav-link:hover {
+    color: var(--blue-dark);
+    background: var(--blue-light);
+}
+
+.navbar .btn {
+    font-weight: 700;
+    border-radius: 30px;
+}
+
+/* =====================================================
+   TOMBOL
+   ===================================================== */
+
+.btn-primary {
+    --bs-btn-bg: var(--blue);
+    --bs-btn-border-color: var(--blue);
+    --bs-btn-hover-bg: var(--blue-dark);
+    --bs-btn-hover-border-color: var(--blue-dark);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(40, 120, 229, .2);
+}
+
+.btn {
+    transition: all .25s ease;
+    font-weight: 700;
+}
+
+/* =====================================================
+   BERANDA UTAMA
+   ===================================================== */
+
+.paudin-home {
+    overflow: hidden;
+    background: var(--background);
+}
+
+/* =====================================================
+   HERO SECTION
+   ===================================================== */
+
+.paudin-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 85px 0 90px;
+    color: white;
+    background:
+        radial-gradient(circle at 85% 15%,
+            rgba(255, 212, 92, .32) 0 90px,
+            transparent 92px),
+        radial-gradient(circle at 10% 90%,
+            rgba(115, 214, 177, .24) 0 120px,
+            transparent 122px),
+        linear-gradient(125deg,
+            #1557b5 0%,
+            #2878e5 55%,
+            #55b5ec 100%);
+    border-radius: 0 0 45px 45px;
+}
+
+.paudin-hero::before {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border: 2px solid rgba(255, 255, 255, .18);
+    border-radius: 50%;
+    right: -80px;
+    bottom: -130px;
+}
+
+.paudin-hero::after {
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    border: 2px solid rgba(255, 255, 255, .16);
+    border-radius: 50%;
+    right: 30%;
+    top: -90px;
+}
+
+.paudin-hero .container {
+    position: relative;
+    z-index: 2;
+}
+
+.paudin-hero h1 {
+    color: #fff;
+    font-size: clamp(2.3rem, 4.5vw, 3.8rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+    margin-bottom: 22px;
+}
+
+.paudin-hero p {
+    color: rgba(255, 255, 255, .88);
+    font-size: 1.05rem;
+    line-height: 1.85;
+}
+
+.paudin-hero .btn {
+    min-height: 52px;
+    padding: 13px 25px;
+    border-radius: 30px;
+    font-weight: 800;
+}
+
+.paudin-hero .btn-warning {
+    background: var(--yellow);
+    border-color: var(--yellow);
+    color: var(--ink);
+}
+
+.paudin-hero .btn-warning:hover {
+    background: #ffca3d;
+    border-color: #ffca3d;
+    transform: translateY(-3px);
+}
+
+.paudin-hero .btn-outline-light:hover {
+    color: var(--blue-dark);
+}
+
+/* =====================================================
+   PENGUMUMAN
+   ===================================================== */
+
+.paudin-announcement {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 18px;
+    margin-bottom: 25px;
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid rgba(255, 255, 255, .7);
+    border-radius: 15px;
+    box-shadow: 0 8px 22px rgba(20, 55, 100, .13);
+}
+
+.paudin-announcement i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    color: #9a6900;
+    background: #fff0b8;
+    border-radius: 12px;
+    font-size: 18px;
+}
+
+.paudin-announcement p,
+.paudin-announcement span {
+    margin: 0;
+    color: #53647b;
+    font-size: .88rem;
+    line-height: 1.6;
+}
+
+/* =====================================================
+   ILUSTRASI HERO
+   ===================================================== */
+
+.paudin-illustration {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 350px;
+    padding: 20px;
+}
+
+.paudin-illustration img {
+    position: relative;
+    z-index: 2;
+    display: block;
+    max-width: 100%;
+    max-height: 390px;
+    object-fit: contain;
+    filter: drop-shadow(0 20px 22px rgba(12, 48, 100, .15));
+}
+
+.paudin-illustration::before {
+    content: "";
+    position: absolute;
+    width: 290px;
+    height: 290px;
+    background: rgba(255, 255, 255, .15);
+    border: 1px solid rgba(255, 255, 255, .25);
+    border-radius: 50%;
+}
+
+.paudin-illustration::after {
+    content: "✦";
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    color: var(--yellow);
+    font-size: 42px;
+}
+
+/* =====================================================
+   KARTU KUOTA
+   ===================================================== */
+
+.paudin-quota-card {
+    position: relative;
+    overflow: hidden;
+    padding: 27px;
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid rgba(255, 255, 255, .8);
+    border-radius: 25px;
+    box-shadow: 0 22px 50px rgba(16, 56, 112, .2);
+}
+
+.paudin-quota-card::before {
+    content: "";
+    position: absolute;
+    top: -55px;
+    right: -50px;
+    width: 130px;
+    height: 130px;
+    background: var(--sky);
+    border-radius: 50%;
+}
+
+.paudin-quota-card h3,
+.paudin-quota-card h4,
+.paudin-quota-card h5 {
+    position: relative;
+    color: var(--blue-dark);
+    font-weight: 800;
+}
+
+.paudin-quota-card p {
+    color: var(--muted);
+}
+
+.paudin-quota-card .badge {
+    padding: 7px 12px;
+    color: white;
+    background: var(--blue);
+    border-radius: 30px;
+}
+
+.paudin-quota-card hr {
+    border-color: #e9eff7;
+}
+
+.paudin-quota-card .progress {
+    height: 10px;
+    overflow: hidden;
+    background: #e8f1fc;
+    border-radius: 20px;
+}
+
+.paudin-quota-card .progress-bar {
+    background: linear-gradient(90deg, #2878e5, #55b5ec);
+    border-radius: 20px;
+}
+
+/* =====================================================
+   BAGIAN ALUR PENDAFTARAN
+   ===================================================== */
+
+.paudin-flow-section {
+    position: relative;
+    padding: 85px 0;
+    background:
+        radial-gradient(circle at 5% 20%,
+            rgba(255, 212, 92, .15) 0 70px,
+            transparent 72px),
+        #f5f9ff;
+}
+
+.paudin-flow-section h2 {
+    color: var(--ink);
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    font-weight: 800;
+    letter-spacing: -.7px;
+}
+
+.paudin-flow-section .section-subtitle {
+    max-width: 650px;
+    margin: 0 auto;
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.paudin-flow-section .flow-card {
+    height: 100%;
+    padding: 28px 22px;
+    text-align: center;
+    background: #fff;
+    border: 1px solid #eaf1fa;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: .3s ease;
+}
+
+.paudin-flow-section .flow-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 38px rgba(35, 83, 145, .14);
+}
+
+.paudin-flow-section .flow-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 20px;
+    color: white;
+    background: var(--blue);
+    border-radius: 20px;
+    font-size: 25px;
+}
+
+.paudin-flow-section .flow-card:nth-child(2) .flow-icon {
+    background: #31b99a;
+}
+
+.paudin-flow-section .flow-card:nth-child(3) .flow-icon {
+    background: #f2ad36;
+}
+
+.paudin-flow-section .flow-card:nth-child(4) .flow-icon {
+    background: #f18479;
+}
+
+.paudin-flow-section .flow-card h5 {
+    color: var(--ink);
+    font-weight: 800;
+}
+
+.paudin-flow-section .flow-card p {
+    color: var(--muted);
+    font-size: .88rem;
+    line-height: 1.8;
+}
+
+/* =====================================================
+   BAGIAN DOKUMEN PERSYARATAN
+   ===================================================== */
+
+.paudin-doc-section {
+    padding: 85px 0;
+    background: #fff;
+    border-top: 1px solid #e8eff8;
+}
+
+.paudin-doc-section h2 {
+    color: var(--ink);
+    font-size: clamp(1.8rem, 3vw, 2.3rem);
+    font-weight: 800;
+}
+
+.paudin-doc-section p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.paudin-doc-section .doc-card {
+    height: 100%;
+    min-height: 115px;
+    padding: 20px;
+    background: #f7faff;
+    border: 1px solid #e7eff9;
+    border-radius: 18px;
+    transition: .25s ease;
+}
+
+.paudin-doc-section .doc-card:hover {
+    transform: translateY(-4px);
+    background: #fff;
+    border-color: #b9d8ff;
+    box-shadow: var(--shadow);
+}
+
+.paudin-doc-section .doc-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    margin-bottom: 13px;
+    color: var(--blue);
+    background: var(--blue-light);
+    border-radius: 13px;
+    font-size: 20px;
+}
+
+.paudin-doc-section h5 {
+    color: var(--ink);
+    font-size: .95rem;
+    font-weight: 800;
+}
+
+.paudin-doc-section .btn {
+    min-height: 47px;
+    padding: 12px 23px;
+    border-radius: 30px;
+}
+
+/* =====================================================
+   CALL TO ACTION BAWAH
+   ===================================================== */
+
+.paudin-bottom-cta {
+    position: relative;
+    overflow: hidden;
+    padding: 65px 25px;
+    margin: 65px 0;
+    text-align: center;
+    color: #fff;
+    background: linear-gradient(120deg, #1557b5, #3995e8);
+    border-radius: 30px;
+    box-shadow: 0 15px 35px rgba(40, 120, 229, .18);
+}
+
+.paudin-bottom-cta::before {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    top: -100px;
+    left: -40px;
+    border: 2px solid rgba(255, 255, 255, .18);
+    border-radius: 50%;
+}
+
+.paudin-bottom-cta::after {
+    content: "";
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    right: -70px;
+    bottom: -120px;
+    border: 2px solid rgba(255, 255, 255, .18);
+    border-radius: 50%;
+}
+
+.paudin-bottom-cta h2 {
+    position: relative;
+    z-index: 1;
+    color: #fff;
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+    font-weight: 800;
+}
+
+.paudin-bottom-cta p {
+    position: relative;
+    z-index: 1;
+    color: rgba(255, 255, 255, .86);
+    line-height: 1.8;
+}
+
+.paudin-bottom-cta .btn {
+    position: relative;
+    z-index: 1;
+    min-height: 50px;
+    padding: 13px 26px;
+    color: var(--ink);
+    background: var(--yellow);
+    border: none;
+    border-radius: 30px;
+}
+
+.paudin-bottom-cta .btn:hover {
+    background: #ffca3d;
+    transform: translateY(-3px);
+}
+
+/* =====================================================
+   FOOTER
+   ===================================================== */
+
+footer.bg-dark {
+    background: #183252 !important;
+    border-top: none !important;
+}
+
+footer {
+    color: rgba(255, 255, 255, .8);
+}
+
+footer a {
+    color: rgba(255, 255, 255, .8);
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+footer a:hover {
+    color: var(--yellow);
+}
+
+/* =====================================================
+   KOMPONEN UMUM
+   ===================================================== */
+
+.card {
+    border-radius: 17px;
+}
+
+.form-control,
+.form-select {
+    border-color: #dce6f2;
+    border-radius: 10px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #8bbcf5;
+    box-shadow: 0 0 0 .2rem rgba(40, 120, 229, .12);
+}
+
+.alert {
+    border-radius: 13px;
+}
+
+/* =====================================================
+   RESPONSIVE TABLET
+   ===================================================== */
+
+@media (max-width: 991.98px) {
+
+    .paudin-hero {
+        padding: 65px 0;
+    }
+
+    .paudin-hero h1 {
+        font-size: 2.8rem;
+    }
+
+    .paudin-illustration {
+        min-height: 280px;
+    }
+
+    .paudin-illustration img {
+        max-height: 310px;
+    }
+
+    .paudin-quota-card {
+        margin-top: 25px;
+    }
+
+    .paudin-flow-section,
+    .paudin-doc-section {
+        padding: 65px 0;
+    }
+}
+
+/* =====================================================
+   RESPONSIVE MOBILE
+   ===================================================== */
+
+@media (max-width: 575.98px) {
+
+    .paudin-hero {
+        padding: 48px 0 55px;
+        border-radius: 0 0 28px 28px;
+    }
+
+    .paudin-hero h1 {
+        font-size: 2.15rem;
+        letter-spacing: -1px;
+    }
+
+    .paudin-hero p {
+        font-size: .94rem;
+    }
+
+    .paudin-hero .btn {
+        width: 100%;
+        margin-bottom: 8px;
+    }
+
+    .paudin-announcement {
+        align-items: flex-start;
+        padding: 11px;
+    }
+
+    .paudin-announcement p,
+    .paudin-announcement span {
+        font-size: .78rem;
+    }
+
+    .paudin-illustration {
+        min-height: 230px;
+        padding: 10px;
+    }
+
+    .paudin-illustration img {
+        max-height: 250px;
+    }
+
+    .paudin-illustration::before {
+        width: 210px;
+        height: 210px;
+    }
+
+    .paudin-quota-card {
+        padding: 20px;
+    }
+
+    .paudin-flow-section,
+    .paudin-doc-section {
+        padding: 52px 0;
+    }
+
+    .paudin-flow-section .flow-card {
+        padding: 23px 18px;
+    }
+
+    .paudin-bottom-cta {
+        padding: 48px 20px;
+        margin: 40px 0;
+        border-radius: 22px;
+    }
+
+    .paudin-bottom-cta .btn {
+        width: 100%;
+    }
+}
+
+/* =====================================================
+   PRINT
+   ===================================================== */
+
+@media print {
+
+    .no-print,
+    .navbar,
+    footer {
+        display: none !important;
+    }
+
+    body {
+        color: #000 !important;
+        background: #fff !important;
+    }
+}
+
+/* =====================================================
+   PAUDIN - PERBAIKAN SESUAI CLASS INDEX.PHP
+   ===================================================== */
+
+/* Pengumuman */
+.paudin-announcement {
+    margin: 22px auto;
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.paudin-announcement .container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 20px;
+    background: #fff;
+    border: 1px solid #e5effb;
+    border-radius: 15px;
+    box-shadow: 0 5px 18px rgba(35, 83, 145, .07);
+    line-height: 1.6;
+}
+
+/* Hero */
+.paudin-hero {
+    min-height: 550px;
+    padding: 75px 0 85px;
+}
+
+.paudin-hero-copy {
+    position: relative;
+    z-index: 3;
+}
+
+.paudin-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 17px;
+    margin-bottom: 22px;
+    color: #fff;
+    background: rgba(255, 255, 255, .16);
+    border: 1px solid rgba(255, 255, 255, .25);
+    border-radius: 30px;
+    font-size: .78rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.paudin-hero h1 {
+    max-width: 650px;
+    margin-bottom: 22px;
+    font-size: clamp(2.5rem, 4.5vw, 3.8rem);
+    font-weight: 800;
+}
+
+.paudin-hero h1 span {
+    display: block;
+    color: #ffdf77;
+}
+
+.paudin-hero-lead {
+    max-width: 590px;
+    margin-bottom: 27px;
+    color: rgba(255, 255, 255, .9) !important;
+    line-height: 1.9;
+}
+
+.paudin-hero-actions {
+    margin-bottom: 20px;
+}
+
+.paudin-btn-yellow,
+.paudin-btn-white,
+.paudin-btn-blue {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 51px;
+    padding: 13px 23px;
+    border-radius: 30px;
+    font-weight: 800;
+    transition: .25s ease;
+}
+
+.paudin-btn-yellow {
+    color: #263b59;
+    background: #ffd45c;
+    border: 1px solid #ffd45c;
+}
+
+.paudin-btn-yellow:hover {
+    color: #263b59;
+    background: #ffca3d;
+    transform: translateY(-3px);
+}
+
+.paudin-btn-white {
+    color: #fff;
+    background: rgba(255, 255, 255, .12);
+    border: 1px solid rgba(255, 255, 255, .7);
+}
+
+.paudin-btn-white:hover {
+    color: #1557b5;
+    background: #fff;
+}
+
+.paudin-btn-blue {
+    color: #fff;
+    background: #2878e5;
+    border: 1px solid #2878e5;
+}
+
+.paudin-btn-blue:hover {
+    color: #fff;
+    background: #1557b5;
+    transform: translateY(-3px);
+}
+
+.paudin-hero-note {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: rgba(255, 255, 255, .9);
+    font-size: .88rem;
+}
+
+.paudin-hero-note i {
+    color: #ffdf77;
+    font-size: 19px;
+}
+
+/* Ilustrasi sekolah */
+.paudin-illustration {
+    position: relative;
+    min-height: 380px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, .2);
+    border-radius: 35px;
+    background: linear-gradient(180deg, #a9e4ff 0%, #e7f8ff 75%, #b5e9bd 75%);
+}
+
+.paudin-illustration::before {
+    width: 0;
+    height: 0;
+    display: none;
+}
+
+.paudin-illustration::after {
+    display: none;
+}
+
+.paudin-sun {
+    position: absolute;
+    top: 28px;
+    right: 38px;
+    color: #ffca48;
+    font-size: 43px;
+}
+
+.paudin-cloud {
+    position: absolute;
+    width: 75px;
+    height: 24px;
+    background: #fff;
+    border-radius: 30px;
+}
+
+.paudin-cloud::before,
+.paudin-cloud::after {
+    content: "";
+    position: absolute;
+    bottom: 5px;
+    width: 34px;
+    height: 34px;
+    background: #fff;
+    border-radius: 50%;
+}
+
+.paudin-cloud::before {
+    left: 12px;
+}
+
+.paudin-cloud::after {
+    right: 10px;
+}
+
+.cloud-one {
+    top: 65px;
+    left: 35px;
+}
+
+.cloud-two {
+    top: 115px;
+    right: 80px;
+    transform: scale(.75);
+}
+
+.paudin-rainbow {
+    position: absolute;
+    top: 120px;
+    left: 50%;
+    width: 200px;
+    height: 100px;
+    border: 13px solid #ff9d85;
+    border-bottom: 0;
+    border-radius: 110px 110px 0 0;
+    transform: translateX(-50%);
+    opacity: .7;
+}
+
+.paudin-school {
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    bottom: 95px;
+    width: 190px;
+    transform: translateX(-50%);
+}
+
+.school-roof {
+    width: 0;
+    height: 0;
+    margin: 0 auto -1px;
+    border-left: 110px solid transparent;
+    border-right: 110px solid transparent;
+    border-bottom: 65px solid #f18d6d;
+}
+
+.school-building {
+    position: relative;
+    height: 120px;
+    background: #fff3ce;
+    border: 4px solid #fff;
+    border-radius: 7px 7px 0 0;
+    box-shadow: 0 7px 15px rgba(35, 83, 145, .12);
+}
+
+.school-sign {
+    width: fit-content;
+    margin: 10px auto;
+    padding: 5px 10px;
+    color: #fff;
+    background: #2878e5;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.school-windows {
+    display: flex;
+    justify-content: space-around;
+}
+
+.school-windows span {
+    width: 25px;
+    height: 27px;
+    background: #8ed8fa;
+    border: 3px solid #fff;
+    border-radius: 4px;
+}
+
+.school-door {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 33px;
+    height: 43px;
+    background: #f5a76e;
+    border: 3px solid #fff;
+    border-bottom: 0;
+    border-radius: 10px 10px 0 0;
+    transform: translateX(-50%);
+}
+
+.school-flag {
+    position: absolute;
+    top: -35px;
+    right: 12px;
+    width: 3px;
+    height: 42px;
+    background: #53647b;
+}
+
+.school-flag span {
+    position: absolute;
+    top: 0;
+    left: 3px;
+    width: 24px;
+    height: 14px;
+    background: #f36f70;
+}
+
+.paudin-kids {
+    position: absolute;
+    z-index: 4;
+    bottom: 52px;
+    left: 50%;
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    transform: translateX(-50%);
+}
+
+.paudin-kid {
+    position: relative;
+    width: 55px;
+    height: 105px;
+    text-align: center;
+}
+
+.kid-face {
+    position: relative;
+    z-index: 2;
+    font-size: 34px;
+}
+
+.kid-hair {
+    position: absolute;
+    top: 0;
+    left: 13px;
+    width: 30px;
+    height: 13px;
+    background: #65422e;
+    border-radius: 50% 50% 20% 20%;
+}
+
+.kid-body {
+    position: absolute;
+    bottom: 0;
+    left: 5px;
+    width: 45px;
+    height: 47px;
+    border-radius: 15px 15px 5px 5px;
+}
+
+.blue-shirt {
+    background: #438ce8;
+}
+
+.yellow-shirt {
+    background: #ffc94d;
+}
+
+.pink-shirt {
+    background: #f58eac;
+}
+
+.kid-two {
+    transform: translateY(-8px);
+}
+
+.paudin-ground {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 48px;
+    background: #85d59b;
+}
+
+.paudin-flower {
+    position: absolute;
+    z-index: 5;
+    color: #ff8c9f;
+    font-size: 26px;
+}
+
+.flower-a {
+    bottom: 18px;
+    left: 20px;
+}
+
+.flower-b {
+    right: 24px;
+    bottom: 22px;
+    color: #ffd45c;
+}
+
+.flower-c {
+    right: 75px;
+    bottom: 14px;
+}
+
+.paudin-illustration-caption {
+    position: absolute;
+    z-index: 6;
+    right: 15px;
+    bottom: 12px;
+    left: 15px;
+    width: fit-content;
+    max-width: calc(100% - 30px);
+    margin: auto;
+    padding: 9px 15px;
+    color: #1557b5;
+    background: #fff;
+    border-radius: 30px;
+    box-shadow: 0 5px 15px rgba(35, 83, 145, .12);
+    font-size: .78rem;
+    font-weight: 800;
+}
+
+.paudin-illustration-caption i {
+    color: #f18495;
+}
+
+/* Kartu kuota */
+.paudin-quota-card {
+    z-index: 4;
+    margin-top: 45px;
+    padding: 27px 30px;
+    color: #263b59;
+    background: #fff;
+    border: 1px solid #e6eff9;
+    border-radius: 24px;
+    box-shadow: 0 15px 40px rgba(15, 55, 105, .17);
+}
+
+.paudin-quota-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.quota-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 49px;
+    height: 49px;
+    flex-shrink: 0;
+    color: #2878e5;
+    background: #eaf4ff;
+    border-radius: 15px;
+    font-size: 22px;
+}
+
+.paudin-quota-heading h2 {
+    margin: 0 0 4px;
+    color: #263b59;
+    font-size: 1.25rem;
+    font-weight: 800;
+}
+
+.paudin-quota-heading p {
+    margin: 0;
+    color: #718198;
+    font-size: .85rem;
+}
+
+.paudin-quota-item,
+.paudin-fee-item {
+    height: 100%;
+    min-height: 95px;
+    padding: 15px;
+    background: #f5f9ff;
+    border: 1px solid #e6eff9;
+    border-radius: 15px;
+}
+
+.paudin-quota-item span,
+.paudin-fee-item span {
+    display: block;
+    margin-bottom: 7px;
+    color: #718198;
+    font-size: .78rem;
+}
+
+.paudin-quota-item strong,
+.paudin-fee-item strong {
+    display: block;
+    color: #2878e5;
+    font-size: 1.65rem;
+    font-weight: 800;
+}
+
+.paudin-quota-item small,
+.paudin-fee-item small {
+    color: #718198;
+    font-size: .72rem;
+}
+
+/* Heading section */
+.paudin-section {
+    padding: 85px 0;
+}
+
+.paudin-section-heading {
+    margin-bottom: 42px;
+    text-align: center;
+}
+
+.paudin-section-heading>span,
+.paudin-section-kicker {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: #2878e5;
+    font-size: .76rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.paudin-section-heading h2,
+.paudin-doc-title {
+    color: #263b59;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    font-weight: 800;
+}
+
+.paudin-section-heading p {
+    color: #718198;
+    line-height: 1.8;
+}
+
+/* Kartu langkah pendaftaran */
+.paudin-flow-section {
+    background: #f5f9ff;
+}
+
+.paudin-step-card {
+    position: relative;
+    height: 100%;
+    min-height: 265px;
+    padding: 28px 23px;
+    background: #fff;
+    border: 1px solid #e7eff9;
+    border-radius: 22px;
+    box-shadow: 0 10px 30px rgba(35, 83, 145, .07);
+    transition: .25s ease;
+}
+
+.paudin-step-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 18px 35px rgba(35, 83, 145, .13);
+}
+
+.paudin-step-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    margin-bottom: 20px;
+    color: #fff;
+    border-radius: 18px;
+    font-size: 24px;
+}
+
+.step-blue {
+    background: #438ce8;
+}
+
+.step-yellow {
+    color: #755000;
+    background: #ffd45c;
+}
+
+.step-green {
+    background: #48bf9b;
+}
+
+.step-pink {
+    background: #f184a0;
+}
+
+.paudin-step-number {
+    display: block;
+    margin-bottom: 8px;
+    color: #2878e5;
+    font-size: .8rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.paudin-step-card h3 {
+    margin-bottom: 12px;
+    color: #263b59;
+    font-size: 1.13rem;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.paudin-step-card p {
+    margin: 0;
+    color: #718198;
+    font-size: .85rem;
+    line-height: 1.8;
+}
+
+/* Dokumen persyaratan */
+.paudin-doc-section {
+    background: #fff;
+}
+
+.paudin-doc-title {
+    margin-bottom: 17px;
+    line-height: 1.3;
+}
+
+.paudin-doc-intro {
+    margin-bottom: 25px;
+    color: #718198;
+    line-height: 1.9;
+}
+
+.paudin-doc-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    height: 100%;
+    min-height: 135px;
+    padding: 20px;
+    background: #f7faff;
+    border: 1px solid #e7eff9;
+    border-radius: 18px;
+    transition: .25s ease;
+}
+
+.paudin-doc-card:hover {
+    transform: translateY(-4px);
+    background: #fff;
+    border-color: #b9d8ff;
+    box-shadow: 0 10px 25px rgba(35, 83, 145, .09);
+}
+
+.paudin-doc-card .doc-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 45px;
+    height: 45px;
+    border-radius: 13px;
+    font-size: 20px;
+}
+
+.doc-blue {
+    color: #2878e5;
+    background: #e3f0ff;
+}
+
+.doc-yellow {
+    color: #a36e00;
+    background: #fff2c9;
+}
+
+.doc-pink {
+    color: #d95d80;
+    background: #ffe6ee;
+}
+
+.doc-green {
+    color: #218d70;
+    background: #dff8ed;
+}
+
+.paudin-doc-card h3 {
+    margin-bottom: 7px;
+    color: #263b59;
+    font-size: .93rem;
+    font-weight: 800;
+}
+
+.paudin-doc-card p {
+    margin: 0;
+    color: #718198;
+    font-size: .78rem;
+    line-height: 1.7;
+}
+
+/* CTA bagian bawah */
+.paudin-bottom-cta {
+    padding: 0 0 75px;
+    margin: 0;
+    background: #fff;
+}
+
+.paudin-cta-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    padding: 50px;
+    color: #fff;
+    background: linear-gradient(120deg, #1557b5, #3995e8);
+    border-radius: 28px;
+}
+
+.paudin-cta-inner span {
+    display: block;
+    margin-bottom: 12px;
+    color: #ffdf77;
+    font-size: .75rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.paudin-cta-inner h2 {
+    color: #fff;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 800;
+}
+
+.paudin-cta-inner p {
+    margin: 0;
+    color: rgba(255, 255, 255, .85);
+}
+
+/* Responsif */
+@media (max-width: 767.98px) {
+    .paudin-hero {
+        padding: 50px 0;
+    }
+
+    .paudin-hero h1 {
+        font-size: 2.35rem;
+    }
+
+    .paudin-illustration {
+        min-height: 340px;
+    }
+
+    .paudin-quota-card {
+        margin-top: 30px;
+        padding: 20px;
+    }
+
+    .paudin-section {
+        padding: 55px 0;
+    }
+
+    .paudin-step-card {
+        min-height: 0;
+    }
+
+    .paudin-cta-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 30px 24px;
+    }
+
+    .paudin-cta-inner .btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 420px) {
+    .paudin-hero h1 {
+        font-size: 2rem;
+    }
+
+    .paudin-illustration {
+        min-height: 290px;
+    }
+
+    .paudin-quota-item,
+    .paudin-fee-item {
+        padding: 11px;
+    }
+
+    .paudin-quota-item strong,
+    .paudin-fee-item strong {
+        font-size: 1.25rem;
+    }
+
+    .paudin-doc-card {
+        padding: 15px;
+    }
+
+}
+
+/* =====================================================
+   DASHBOARD DAN HALAMAN APLIKASI
+   ===================================================== */
+
+.admin-dashboard,
+.parent-dashboard,
+.admin-page,
+.registration-page {
+    min-width: 0;
+}
+
+.admin-dashboard,
+.parent-dashboard,
+.admin-page,
+.registration-page {
+    padding-top: 1.5rem !important;
+    padding-bottom: 2rem !important;
+}
+
+.admin-dashboard-header {
+    gap: 16px;
+}
+
+.admin-dashboard-header h3,
+.admin-page h3 {
+    color: #263b59;
+    font-weight: 800;
+}
+
+.admin-dashboard-header p,
+.admin-page > .d-flex p {
+    color: #718198 !important;
+}
+
+.admin-stat-grid > div {
+    min-width: 0;
+}
+
+.admin-stat-grid .card {
+    height: 100%;
+    min-height: 132px;
+    padding: 18px !important;
+    border: 1px solid #e6eff9 !important;
+    border-radius: 18px !important;
+    box-shadow: 0 8px 24px rgba(35, 83, 145, .07) !important;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.admin-stat-grid .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 13px 30px rgba(35, 83, 145, .12) !important;
+}
+
+.admin-stat-grid .card > span {
+    font-size: .78rem;
+}
+
+.admin-stat-grid .card > div {
+    font-size: 1.8rem !important;
+    line-height: 1.2;
+}
+
+.admin-stat-grid .card small {
+    display: block;
+    margin-top: 4px;
+    font-size: .72rem;
+}
+
+.admin-table-card,
+.admin-page .card {
+    min-width: 0;
+    border: 1px solid #e6eff9 !important;
+    border-radius: 18px !important;
+    box-shadow: 0 8px 26px rgba(35, 83, 145, .07) !important;
+}
+
+.admin-table-card .card-header {
+    padding: 16px 20px !important;
+}
+
+.admin-dashboard .table,
+.admin-page .table:not(.table-borderless) {
+    min-width: 700px;
+}
+
+.admin-dashboard .table thead th,
+.admin-page .table thead th {
+    padding: 13px 12px;
+    color: #64758c;
+    background: #f5f8fc;
+    border-bottom-color: #e6eff9;
+    font-size: .73rem;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.admin-dashboard .table tbody td,
+.admin-page .table tbody td {
+    padding: 12px;
+    color: #52647d;
+    border-color: #edf2f8;
+    vertical-align: middle;
+}
+
+.admin-dashboard .table tbody td strong,
+.admin-page .table tbody td strong {
+    color: #263b59;
+}
+
+.admin-page .input-group-text {
+    color: #718198;
+    border-color: #dce6f2;
+}
+
+.admin-page .table-responsive,
+.admin-table-card .table-responsive {
+    border-radius: inherit;
+}
+
+.parent-dashboard-hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(120deg, #1557b5, #2878e5 65%, #55b5ec) !important;
+    box-shadow: 0 15px 35px rgba(21, 87, 181, .16) !important;
+}
+
+.parent-dashboard-hero::after {
+    position: absolute;
+    top: -105px;
+    right: 12%;
+    width: 260px;
+    height: 260px;
+    border: 1px solid rgba(255, 255, 255, .18);
+    border-radius: 50%;
+    content: "";
+}
+
+.parent-dashboard-hero > .d-flex {
+    position: relative;
+    z-index: 1;
+}
+
+.parent-dashboard-hero h2 {
+    color: #fff;
+    font-size: clamp(1.35rem, 3vw, 2rem);
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.parent-dashboard-hero p {
+    color: rgba(255, 255, 255, .8) !important;
+}
+
+.parent-dashboard-hero .badge {
+    background: #ffdf77 !important;
+}
+
+.parent-empty-card {
+    padding: 32px !important;
+    border: 1px solid #e6eff9 !important;
+    box-shadow: 0 9px 28px rgba(35, 83, 145, .07) !important;
+}
+
+.parent-empty-card h4 {
+    color: #263b59;
+}
+
+.parent-dashboard .card:not(.parent-dashboard-hero) {
+    border-color: #e6eff9 !important;
+    box-shadow: 0 8px 26px rgba(35, 83, 145, .07) !important;
+}
+
+.parent-dashboard .alert {
+    border-width: 1px;
+    border-left-width: 5px;
+}
+
+.parent-dashboard .list-group-item {
+    border-color: #edf2f8;
+    overflow-wrap: anywhere;
+}
+
+.parent-dashboard .row > [class*="col-"] {
+    min-width: 0;
+}
+
+.auth-page {
+    padding-top: 3rem !important;
+    padding-bottom: 3rem !important;
+    background: radial-gradient(ellipse at 50% 20%, #edf6ff 0, #f5f9ff 60%, transparent 100%);
+}
+
+.auth-card {
+    max-width: 540px;
+    margin: 0 auto;
+    border: 1px solid #e6eff9 !important;
+    box-shadow: 0 14px 40px rgba(35, 83, 145, .09) !important;
+}
+
+.auth-card h3 {
+    color: #263b59;
+}
+
+.registration-card {
+    border: 1px solid #e6eff9 !important;
+    border-radius: 22px !important;
+    box-shadow: 0 12px 35px rgba(35, 83, 145, .08) !important;
+}
+
+.registration-card h4 {
+    color: #263b59;
+    font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+    line-height: 1.45;
+}
+
+.registration-card h5 {
+    color: #1557b5 !important;
+}
+
+.registration-card input[type="file"] {
+    min-height: 45px;
+    padding: 8px;
+    background: #f8fafd;
+}
+
+.form-control,
+.form-select {
+    min-height: 42px;
+    color: #394d68;
+    background-color: #fff;
+}
+
+.form-control::placeholder {
+    color: #9aa8b9;
+}
+
+.input-group-text {
+    border-radius: 10px;
+}
+
+@media (max-width: 767.98px) {
+    .admin-dashboard,
+    .parent-dashboard,
+    .admin-page,
+    .registration-page {
+        padding-top: 1rem !important;
+    }
+
+    .admin-dashboard-header {
+        align-items: flex-start !important;
+        flex-direction: column;
+    }
+
+    .admin-stat-grid .card {
+        min-height: 118px;
+        padding: 14px !important;
+    }
+
+    .admin-table-card .card-header {
+        align-items: flex-start !important;
+        gap: 10px;
+    }
+
+    .parent-dashboard-hero {
+        padding: 22px !important;
+    }
+
+    .parent-dashboard-hero > .d-flex {
+        align-items: flex-start !important;
+    }
+
+    .parent-dashboard-hero > .d-flex > div:last-child {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .parent-dashboard-hero .btn {
+        margin-left: 0 !important;
+    }
+
+    .parent-empty-card {
+        padding: 24px 18px !important;
+    }
+
+    .registration-card {
+        padding: 22px !important;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .admin-stat-grid > div {
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+
+    .admin-stat-grid .card > div {
+        font-size: 1.55rem !important;
+    }
+
+    .admin-table-card .card-header {
+        flex-direction: column;
+    }
+
+    .registration-card {
+        padding: 18px !important;
+    }
+
+    .registration-card > form > .d-flex:last-child {
+        align-items: stretch !important;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .registration-card > form > .d-flex:last-child .btn {
+        width: 100%;
+    }
+}

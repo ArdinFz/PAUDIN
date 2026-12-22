@@ -1,0 +1,6 @@
+DirectoryIndex index.php dashboard.php
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /paudin/
+</IfModule>
