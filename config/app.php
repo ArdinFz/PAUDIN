@@ -84,6 +84,20 @@ if (!function_exists('old')) {
     }
 }
 
+if (!function_exists('current_user')) {
+    function current_user(): ?array
+    {
+        return $_SESSION['user'] ?? null;
+    }
+}
+
+if (!function_exists('auth_user')) {
+    function auth_user(): ?array
+    {
+        return current_user();
+    }
+}
+
 if (!function_exists('is_logged_in')) {
     function is_logged_in(): bool
     {
@@ -91,10 +105,35 @@ if (!function_exists('is_logged_in')) {
     }
 }
 
-if (!function_exists('current_user')) {
-    function current_user(): ?array
+if (!function_exists('require_login')) {
+    function require_login(): void
     {
-        return $_SESSION['user'] ?? null;
+        if (!is_logged_in()) {
+            redirect('login.php');
+        }
+    }
+}
+
+if (!function_exists('has_role')) {
+    function has_role($roles): bool
+    {
+        $user = current_user();
+        $userRole = $user['role'] ?? ($_SESSION['role'] ?? null);
+        if (!$userRole) {
+            return false;
+        }
+        $allowed = is_array($roles) ? $roles : [$roles];
+        return in_array($userRole, $allowed, true);
+    }
+}
+
+if (!function_exists('require_role')) {
+    function require_role($roles): void
+    {
+        require_login();
+        if (!has_role($roles)) {
+            redirect('login.php');
+        }
     }
 }
 
