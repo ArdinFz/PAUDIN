@@ -1,4 +1,3 @@
-
 <?php
 
 /**
@@ -23,18 +22,59 @@ if (APP_ENV === 'development') {
 define('APP_NAME', 'PAUDIN');
 define('APP_TAGLINE', 'Sistem Pendaftaran Online TK / PAUDIN Ceria');
 
-// Folder aplikasi di dalam XAMPP htdocs
+// Otomatis deteksi localhost vs Wasmer
 $protocol = (
     (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
     || ($_SERVER['SERVER_PORT'] ?? 80) == 443
+    || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https')
 ) ? 'https://' : 'http://';
 
 $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
-
-// Sesuaikan dengan alamat localhost/paudin
-$rootFolder = '/paudin';
+$rootFolder = ($host === 'localhost' || str_starts_with($host, '127.0.0.1')) ? '/paudin' : '';
 
 define('BASE_URL', $protocol . $host . $rootFolder);
 
 define('UPLOAD_DIR', __DIR__ . '/../uploads/documents/');
 define('MAX_FILE_SIZE', 5 * 1024 * 1024);
+
+if (!function_exists('e')) {
+    function e($value): string
+    {
+        return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
+    }
+}
+
+if (!function_exists('url')) {
+    function url(string $path = ''): string
+    {
+        return '/' . ltrim($path, '/');
+    }
+}
+
+if (!function_exists('layout_header')) {
+    function layout_header(string $title = 'PAUDIN'): void
+    {
+        ?>
+        <!DOCTYPE html>
+        <html lang="id">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title><?= e($title) ?> - PAUDIN</title>
+            <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+        </head>
+        <body>
+        <?php
+    }
+}
+
+if (!function_exists('layout_footer')) {
+    function layout_footer(): void
+    {
+        ?>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        </body>
+        </html>
+        <?php
+    }
+}
