@@ -106,11 +106,12 @@ if (!function_exists('is_logged_in')) {
 }
 
 if (!function_exists('require_login')) {
-    function require_login(): void
+    function require_login(): array
     {
         if (!is_logged_in()) {
             redirect('login.php');
         }
+        return current_user() ?? [];
     }
 }
 
@@ -123,22 +124,32 @@ if (!function_exists('has_role')) {
             return false;
         }
         $allowed = is_array($roles) ? $roles : [$roles];
-        if (in_array($userRole, $allowed, true)) {
-            return true;
-        }
-        return false;
+        return in_array($userRole, $allowed, true);
     }
 }
 
 if (!function_exists('require_role')) {
-    function require_role($roles): void
+    function require_role($roles): array
     {
-        require_login();
+        $user = require_login();
         if (!has_role($roles)) {
-            $user = current_user();
             $role = $user['role'] ?? ($_SESSION['role'] ?? 'tidak ada');
             die("Akses ditolak. Role akun kamu saat ini: <b>" . e($role) . "</b>. Role yang diminta halaman ini: <b>" . e(is_array($roles) ? implode(', ', $roles) : $roles) . "</b>.");
         }
+        return $user;
+    }
+}
+
+if (!function_exists('status_badge')) {
+    function status_badge(string $status): string
+    {
+        $map = [
+            'pending' => ['warning', 'Menunggu'],
+            'accepted' => ['success', 'Diterima'],
+            'rejected' => ['danger', 'Ditolak'],
+        ];
+        [$cls, $label] = $map[$status] ?? ['info', ucfirst($status)];
+        return '<span class="badge ' . e($cls) . '">' . e($label) . '</span>';
     }
 }
 
@@ -187,6 +198,7 @@ if (!function_exists('layout_header')) {
                     <a href="<?= url('#sekolah') ?>">Sekolah</a>
                     <a href="<?= url('#alur') ?>">Alur</a>
                     <?php if (is_logged_in()): ?>
+                        <a href="<?= url('dashboard.php') ?>">Dashboard</a>
                         <a class="navbtn" href="<?= url('logout.php') ?>">Keluar</a>
                     <?php else: ?>
                         <a class="navbtn" href="<?= url('login.php') ?>">Masuk</a>
