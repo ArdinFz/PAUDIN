@@ -61,9 +61,19 @@ if (!function_exists('layout_header')) {
             <meta charset="UTF-8">
             <meta name="viewport" content="width=device-width, initial-scale=1.0">
             <title><?= e($title) ?> - PAUDIN</title>
-            <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+            <link rel="stylesheet" href="<?= url('assets/style.css') ?>">
         </head>
         <body>
+            <header class="topbar">
+                <a class="brand" href="<?= url('') ?>">PAUDIN<span>.</span></a>
+                <nav>
+                    <a href="<?= url('') ?>">Beranda</a>
+                    <a href="<?= url('#sekolah') ?>">Sekolah</a>
+                    <a href="<?= url('#alur') ?>">Alur</a>
+                    <a class="navbtn" href="<?= url('login.php') ?>">Masuk</a>
+                </nav>
+            </header>
+            <main class="container">
         <?php
     }
 }
@@ -72,7 +82,10 @@ if (!function_exists('layout_footer')) {
     function layout_footer(): void
     {
         ?>
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+            </main>
+            <footer>
+                &copy; <?= date('Y') ?> PAUDIN - Sistem Pendaftaran Online TK
+            </footer>
         </body>
         </html>
         <?php
